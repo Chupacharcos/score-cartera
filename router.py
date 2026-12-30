@@ -4,6 +4,8 @@ from typing import Optional
 from risk import analyse_portfolio, ASSET_CATALOGUE
 
 router = APIRouter()
+from model_performance import router as performance_router
+router.include_router(performance_router, prefix="/performance")
 from shap_explainer import router as shap_router
 router.include_router(shap_router, prefix="/shap")
 from model_metrics import router as metrics_router
